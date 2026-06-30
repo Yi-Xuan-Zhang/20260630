@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aroma Café | 質感咖啡廳 (純 CSS 版)</title>
+    <style>
+        /* --- 基礎重設與全域樣式 --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: rgba(254, 243, 199, 0.15); /* 淡淡的琥珀色基底 */
+            color: #292524; /* 石灰色 text-stone-800 */
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            line-height: 1.5;
+        }
+        a {
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        .container {
+            max-width: 1152px; /* max-w-6xl */
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* --- 導覽列 --- */
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #92400e; /* text-amber-800 */
+            letter-spacing: 0.05em;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            font-weight: 500;
+        }
+        .nav-links a {
+            color: #57534e; /* text-stone-600 */
+        }
+        .nav-links a:hover {
+            color: #b45309; /* text-amber-700 */
+        }
+
+        /* --- Hero 主視覺區 --- */
+        .hero {
+            background: linear-gradient(to top right, #1c1917, #451a03);
+            color: #ffffff;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 1rem;
+        }
+        .hero-content {
+            max-width: 48rem;
+        }
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.025em;
+            line-height: 1.25;
+        }
+        .hero p {
+            font-size: 1.125rem;
+            color: rgba(254, 243, 199, 0.8);
+            margin-bottom: 2rem;
+            max-width: 36rem;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .btn {
+            display: inline-block;
+            font-weight: 700;
+            padding: 0.75rem 2rem;
+            border-radius: 9999px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            border: none;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+        .btn:hover {
+            transform: scale(1.05);
+        }
+        .btn-hero {
+            background-color: #b45309; /* bg-amber-700 */
+            color: #ffffff;
+        }
+        .btn-hero:hover {
+            background-color: #d97706; /* bg-amber-600 */
+        }
+
+        /* --- 特色項目區 --- */
+        .services-section {
+            padding: 5rem 0;
+        }
+        .section-title {
+            font-size: 1.875rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #1c1917;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        .card {
+            background-color: #ffffff;
+            padding: 2rem;
+            border-radius: 1rem;
+            border: 1px solid #fef3c7;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: box-shadow 0.3s;
+        }
+        .card:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        .card-icon {
+            width: 3rem;
+            height: 3rem;
+            background-color: #fef3c7;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+        .card-icon span {
+            color: #92400e;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: #1c1917;
+        }
+        .card p {
+            color: #57534e;
+            line-height: 1.6;
+        }
+
+        /* --- 關於我們區 --- */
+        .about-section {
+            background-color: #1c1917;
+            color: #ffffff;
+            padding: 5rem 0;
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        .about-image {
+            overflow: hidden;
+            border-radius: 1rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .about-image img {
+            width: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+        .about-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            align-items: flex-start;
+        }
+        .about-content h2 {
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: #fbbf24; /* amber-400 */
+        }
+        .about-content p {
+            color: #a8a29e;
+            line-height: 1.6;
+        }
+        .btn-about {
+            background-color: #b45309;
+            color: #ffffff;
+            border-radius: 0.5rem;
+            padding: 0.625rem 1.5rem;
+        }
+        .btn-about:hover {
+            background-color: #d97706;
+        }
+
+        /* --- 聯絡/訂位區 --- */
+        .contact-section {
+            padding: 5rem 0;
+        }
+        .contact-container {
+            max-width: 36rem;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        .contact-form {
+            background-color: #ffffff;
+            padding: 2rem;
+            border-radius: 1rem;
+            border: 1px solid #fef3c7;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .form-group label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #44403c;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.625rem 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid #d6d3d1;
+            outline: none;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: #b45309;
+            box-shadow: 0 0 0 2px rgba(180, 83, 9, 0.2);
+        }
+        .btn-submit {
+            background-color: #92400e;
+            color: #ffffff;
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+        }
+        .btn-submit:hover {
+            background-color: #b45309;
+        }
+
+        /* --- 頁尾 --- */
+        .footer {
+            background-color: #0c0a09;
+            color: #78716c;
+            text-align: center;
+            padding: 1.5rem 0;
+            border-top: 1px solid #1c1917;
+            font-size: 0.875rem;
+        }
+
+        /* --- RWD 響應式媒體查詢 (桌電版本) --- */
+        @media (min-width: 768px) {
+            .hero h1 {
+                font-size: 3.75rem;
+            }
+            .services-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .about-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 3rem;
+            }
+        }
+
+        /* 手機板導覽列微調，避免排版擠壓 */
+        @media (max-width: 480px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">Aroma Café</a>
+            <div class="nav-links">
+                <a href="#hero">首頁</a>
+                <a href="#services">特色推薦</a>
+                <a href="#about">關於我們</a>
+                <a href="#contact">聯絡 / 訂位</a>
+            </div>
+        </div>
+    </nav>
+
+    <header id="hero" class="hero">
+        <div class="hero-content">
+            <h1>在漫時光中<br>遇見一杯好咖啡</h1>
+            <p>放慢腳步，沉浸在濃郁的烘焙香氣裡。每一杯咖啡、每一份甜點，都是我們對純粹品質的浪漫堅持。</p>
+            <a href="#services" class="btn btn-hero">開始探索</a>
+        </div>
+    </header>
+
+    <section id="services" class="services-section">
+        <div class="container">
+            <h2 class="section-title">我們的堅持</h2>
+            <div class="services-grid">
+                <div class="card">
+                    <div class="card-icon">
+                        <span>01</span>
+                    </div>
+                    <h3>精品手沖</h3>
+                    <p>嚴選產地單品豆，精準控溫與萃取，還原咖啡最純粹的果香與可可風味。</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <span>02</span>
+                    </div>
+                    <h3>手作甜點</h3>
+                    <p>每日現烤法式甜點與司康，採用減糖配方，與黑咖啡形成完美絕配。</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <span>03</span>
+                    </div>
+                    <h3>舒適空間</h3>
+                    <p>全店提供免費 Wi-Fi 與插座。無論是專注工作還是午後放鬆，都是你的最佳去處。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about-section">
+        <div class="container about-grid">
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80" alt="咖啡廳環境">
+            </div>
+            <div class="about-content">
+                <h2>關於 Aroma Café</h2>
+                <p>我們相信，一杯好咖啡能開啟美好的一天。自 2020 年創立以來，Aroma Café 堅持從世界各地引進優質生豆，並在店內親自烘焙。我們不只販售咖啡，更致力於打造一個讓人能短暫逃離喧囂、沉浸在濃厚咖啡香氣裡的溫馨港灣。</p>
+                <button class="btn btn-about">探索我們的故事</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="contact-container">
+            <h2 class="section-title">線上訂位 / 聯絡我們</h2>
+            <form class="contact-form">
+                <div class="form-group">
+                    <label>姓名</label>
+                    <input type="text" placeholder="請輸入姓名">
+                </div>
+                <div class="form-group">
+                    <label>電子信箱 / 電話</label>
+                    <input type="text" placeholder="請輸入聯絡方式">
+                </div>
+                <div class="form-group">
+                    <label>預約人數與時間 / 備註</label>
+                    <textarea rows="4" placeholder="例如：10/25 14:00 4位，希望能安排靠窗座位..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-submit">送出預約</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2026 Aroma Café. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
